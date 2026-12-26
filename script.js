@@ -1,7 +1,13 @@
 const video = document.getElementById("player");
 const loading = document.getElementById("loading");
 
-const videoUrl = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8";
+const params = new URLSearchParams(window.location.search);
+const videoUrl = params.get("video");
+
+if (!videoUrl) {
+    loading.innerHTML = "Parameter video tidak ditemukan.";
+    throw new Error("Video URL tidak ada.");
+}
 
 if (Hls.isSupported()) {
     const hls = new Hls();
