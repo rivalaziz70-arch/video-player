@@ -1,19 +1,25 @@
-const player = document.getElementById("player");
+const video = document.getElementById("player");
 const loading = document.getElementById("loading");
 
-const params = new URLSearchParams(window.location.search);
-const mov = params.get("mov");
+// Ganti dengan link video m3u8 kamu
+const videoUrl = "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8";
 
-if (mov) {
-    player.src = `videos/${mov}.mp4`;
+if (Hls.isSupported()) {
+    const hls = new Hls();
 
-    player.addEventListener("loadeddata", () => {
+    hls.loadSource(videoUrl);
+    hls.attachMedia(video);
+
+    hls.on(Hls.Events.MANIFEST_PARSED, function () {
         loading.style.display = "none";
+        video.play();
     });
 
-    player.addEventListener("error", () => {
-        loading.textContent = "Video tidak ditemukan.";
+} else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+    video.src = videoUrl;
+
+    video.addEventListener("loadedmetadata", function () {
+        loading.style.display = "none";
+        video.play();
     });
-} else {
-    loading.textContent = "Tambahkan parameter ?mov=nama_video";
 }
