@@ -1,16 +1,16 @@
 {
   "abc123": {
     "title": "Video Demo",
-    "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+    "url": "https://cdn2.videy.co/FhsxMLNg1.mp4"
   },
 
   "film1": {
     "title": "Film 1",
-    "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+    "url": "https://rivalaziz70-arch.github.io/video-player/?mov=abc123"
   },
 
   "film2": {
     "title": "Film 2",
-    "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+    "url": "https://rivalaziz70-arch.github.io/video-player/?mov=abc123"
   }
 }
